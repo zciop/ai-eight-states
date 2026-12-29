@@ -1,6 +1,6 @@
 # 여덟 상태 v0.1.0 — Playwright 검증 결과
 
-- 실행: 2026-12-30T02:02:26.247101+09:00
+- 실행: 2026-12-30T02:08:15.037001+09:00
 - 대상: `file:///workspace/work/ai-eight-states/index.html`
 - 검증 항목: **89/89 PASS**, 실패 0
 - 콘솔 에러 0 · pageerror 0 · 외부 요청 0
@@ -59,7 +59,7 @@
 | 50 | PASS | JSON 스키마 — app · version · project | ai-eight-states v0.1.0 |
 | 51 | PASS | JSON summary — 76점 · 출시 보류 · 35/12/1/0 · 차단 4 | {'score': 76, 'status': '출시 보류', 'statusLine': '출시 차단 항목 4개가 아직 남아 있어요.', 'counts': {'pass': 35, 'fail': 12, 'na': 1, 'unchecked': 0}, 'blockerTotal': 20, 'bloc |
 | 52 | PASS | JSON items 48개 · 판정/메모 보존 | items=48 |
-| 53 | PASS | JSON exportedAt ISO 형식 | 2026-12-29T17:02:35.323Z |
+| 53 | PASS | JSON exportedAt ISO 형식 | 2026-12-29T17:08:24.176Z |
 | 54 | PASS | 이미지 프리셋 → 88점 · 41/6/1/0 · 차단 2개 | 88점 · {'pass': '41', 'fail': '6', 'na': '1', 'unchecked': '0'} · 남은 출시 차단 2개 |
 | 55 | PASS | 이미지 프리셋 N/A 차단 항목 1개 제외 안내 | 해당 없음으로 표시한 출시 차단 항목 1개는 경고와 점수에서 제외했어요. |
 | 56 | PASS | 이미지 프리셋 s4 '모두 정리됨' | 모두 정리됨 |

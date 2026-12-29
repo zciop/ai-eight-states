@@ -23,7 +23,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 HTML_PATH = HERE / "index.html"
 HTML_URI = HTML_PATH.resolve().as_uri()
-SHOTS_DIR = ROOT / "downloads" / "ai-eight-states-shots"
+SHOTS_DIR = pathlib.Path(os.environ.get("AI8_SHOTS_DIR", str(ROOT / "downloads" / "ai-eight-states-shots")))
 ART_DIR = HERE / "test-artifacts"
 
 # 이 실행 환경에는 Chromium 런타임 라이브러리가 따로 풀려 있다. 일반 PC에는 없어도 된다.
