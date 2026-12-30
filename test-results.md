@@ -1,7 +1,7 @@
 # 여덟 상태 v0.1.0 — Playwright 검증 결과
 
-- 실행: 2026-12-30T02:08:15.037001+09:00
-- 대상: `file:///workspace/work/ai-eight-states/index.html`
+- 실행: 2026-12-30T18:45:09.107167+09:00
+- 대상: `index.html` (로컬 `file://` 실행)
 - 검증 항목: **89/89 PASS**, 실패 0
 - 콘솔 에러 0 · pageerror 0 · 외부 요청 0
 
@@ -37,7 +37,7 @@
 | 28 | PASS | 출시 차단 1개 실패 → 97점이어도 '출시 보류' (Blocker 게이트) | 출시 보류 · 97점 · 출시 차단 항목 1개가 아직 남아 있어요. |
 | 29 | PASS | 새로고침 후 판정·메모·이름 복원 (97점 · 출시 보류) | 97점 · feature='테스트 기능' · memo='첫 화면 확인 필요' · s2-2=fail |
 | 30 | PASS | 데스크톱 빈 흐름 콘솔 에러 0 · pageerror 0 | console 0 · pageerror 0 |
-| 31 | PASS | 빈 흐름 네트워크 요청은 index.html 1건뿐 | 2 requests: ['file:///workspace/work/ai-eight-states/index.html'] |
+| 31 | PASS | 빈 흐름 네트워크 요청은 index.html 1건뿐 | 2 requests: ['index.html'] |
 | 32 | PASS | RAG 프리셋 → 76점 · 출시 보류 · 35/12/1/0 | 76점 · 출시 보류 · {'pass': '35', 'fail': '12', 'na': '1', 'unchecked': '0'} |
 | 33 | PASS | RAG 프리셋 남은 차단 4개 · 목록 2개 + '외 2개' | 남은 출시 차단 4개 · 외 2개 더 있어요. |
 | 34 | PASS | RAG 프리셋 실패 항목 '실패' 태그 표시 | ["실패로딩·대기 · 스트리밍 중에는 '멈추기' 버튼을 항상 누를 수 있다", "실패환각·근거 · 최신 정보나 외부 지식이 필요한 질문은 '문서 근거'와 '미리 학습한 지식'을 섞지 않는다"] |
@@ -59,7 +59,7 @@
 | 50 | PASS | JSON 스키마 — app · version · project | ai-eight-states v0.1.0 |
 | 51 | PASS | JSON summary — 76점 · 출시 보류 · 35/12/1/0 · 차단 4 | {'score': 76, 'status': '출시 보류', 'statusLine': '출시 차단 항목 4개가 아직 남아 있어요.', 'counts': {'pass': 35, 'fail': 12, 'na': 1, 'unchecked': 0}, 'blockerTotal': 20, 'bloc |
 | 52 | PASS | JSON items 48개 · 판정/메모 보존 | items=48 |
-| 53 | PASS | JSON exportedAt ISO 형식 | 2026-12-29T17:08:24.176Z |
+| 53 | PASS | JSON exportedAt ISO 형식 | 2026-12-30T09:45:18.509Z |
 | 54 | PASS | 이미지 프리셋 → 88점 · 41/6/1/0 · 차단 2개 | 88점 · {'pass': '41', 'fail': '6', 'na': '1', 'unchecked': '0'} · 남은 출시 차단 2개 |
 | 55 | PASS | 이미지 프리셋 N/A 차단 항목 1개 제외 안내 | 해당 없음으로 표시한 출시 차단 항목 1개는 경고와 점수에서 제외했어요. |
 | 56 | PASS | 이미지 프리셋 s4 '모두 정리됨' | 모두 정리됨 |
@@ -95,18 +95,20 @@
 | 86 | PASS | 전체 콘솔 에러 0 | console errors: [] |
 | 87 | PASS | 전체 pageerror 0 | page errors: [] |
 | 88 | PASS | 외부 네트워크 요청 0 | external: [] |
-| 89 | PASS | index.html 외부 의존성 없음 (단일 파일) | 104,412 bytes |
+| 89 | PASS | index.html 외부 의존성 없음 (단일 파일) | 104,769 bytes |
 
 ## 스크린샷
 
-- `desktop-1440x900.png` — `/workspace/downloads/ai-eight-states-shots/desktop-1440x900.png`
-- `desktop-all-pass-1440x900.png` — `/workspace/downloads/ai-eight-states-shots/desktop-all-pass-1440x900.png`
-- `desktop-print-preview-1440x900.png` — `/workspace/downloads/ai-eight-states-shots/desktop-print-preview-1440x900.png`
-- `print-summary.pdf` — `/workspace/downloads/ai-eight-states-shots/print-summary.pdf`
-- `desktop-preset-rag-1440x900.png` — `/workspace/downloads/ai-eight-states-shots/desktop-preset-rag-1440x900.png`
-- `desktop-checklist-s1-1440x900.png` — `/workspace/downloads/ai-eight-states-shots/desktop-checklist-s1-1440x900.png`
-- `desktop-preset-image-1440x900.png` — `/workspace/downloads/ai-eight-states-shots/desktop-preset-image-1440x900.png`
-- `mobile-390x844.png` — `/workspace/downloads/ai-eight-states-shots/mobile-390x844.png`
-- `mobile-preset-rag-390x844.png` — `/workspace/downloads/ai-eight-states-shots/mobile-preset-rag-390x844.png`
-- `mobile-checklist-s1-390x844.png` — `/workspace/downloads/ai-eight-states-shots/mobile-checklist-s1-390x844.png`
-- `mobile-checklist-item-390x844.png` — `/workspace/downloads/ai-eight-states-shots/mobile-checklist-item-390x844.png`
+E2E 실행 시 `AI8_SHOTS_DIR`(기본 `e2e-shots/`)에 저장되는 파일:
+
+- `desktop-1440x900.png` — `e2e-shots/desktop-1440x900.png`
+- `desktop-all-pass-1440x900.png` — `e2e-shots/desktop-all-pass-1440x900.png`
+- `desktop-print-preview-1440x900.png` — `e2e-shots/desktop-print-preview-1440x900.png`
+- `print-summary.pdf` — `e2e-shots/print-summary.pdf`
+- `desktop-preset-rag-1440x900.png` — `e2e-shots/desktop-preset-rag-1440x900.png`
+- `desktop-checklist-s1-1440x900.png` — `e2e-shots/desktop-checklist-s1-1440x900.png`
+- `desktop-preset-image-1440x900.png` — `e2e-shots/desktop-preset-image-1440x900.png`
+- `mobile-390x844.png` — `e2e-shots/mobile-390x844.png`
+- `mobile-preset-rag-390x844.png` — `e2e-shots/mobile-preset-rag-390x844.png`
+- `mobile-checklist-s1-390x844.png` — `e2e-shots/mobile-checklist-s1-390x844.png`
+- `mobile-checklist-item-390x844.png` — `e2e-shots/mobile-checklist-item-390x844.png`

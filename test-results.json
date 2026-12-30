@@ -1,9 +1,9 @@
 {
   "app": "ai-eight-states",
   "version": "0.1.0",
-  "ranAt": "2026-12-30T02:08:15.037001+09:00",
-  "finishedAt": "2026-12-30T02:08:49.494173+09:00",
-  "target": "file:///workspace/work/ai-eight-states/index.html",
+  "ranAt": "2026-12-30T18:45:09.107167+09:00",
+  "finishedAt": "2026-12-30T18:45:44.102868+09:00",
+  "target": "index.html",
   "summary": {
     "totalChecks": 89,
     "passed": 89,
@@ -14,17 +14,17 @@
     "externalRequests": 0
   },
   "screenshots": {
-    "desktop-1440x900.png": "/workspace/downloads/ai-eight-states-shots/desktop-1440x900.png",
-    "desktop-all-pass-1440x900.png": "/workspace/downloads/ai-eight-states-shots/desktop-all-pass-1440x900.png",
-    "desktop-print-preview-1440x900.png": "/workspace/downloads/ai-eight-states-shots/desktop-print-preview-1440x900.png",
-    "print-summary.pdf": "/workspace/downloads/ai-eight-states-shots/print-summary.pdf",
-    "desktop-preset-rag-1440x900.png": "/workspace/downloads/ai-eight-states-shots/desktop-preset-rag-1440x900.png",
-    "desktop-checklist-s1-1440x900.png": "/workspace/downloads/ai-eight-states-shots/desktop-checklist-s1-1440x900.png",
-    "desktop-preset-image-1440x900.png": "/workspace/downloads/ai-eight-states-shots/desktop-preset-image-1440x900.png",
-    "mobile-390x844.png": "/workspace/downloads/ai-eight-states-shots/mobile-390x844.png",
-    "mobile-preset-rag-390x844.png": "/workspace/downloads/ai-eight-states-shots/mobile-preset-rag-390x844.png",
-    "mobile-checklist-s1-390x844.png": "/workspace/downloads/ai-eight-states-shots/mobile-checklist-s1-390x844.png",
-    "mobile-checklist-item-390x844.png": "/workspace/downloads/ai-eight-states-shots/mobile-checklist-item-390x844.png"
+    "desktop-1440x900.png": "e2e-shots/desktop-1440x900.png",
+    "desktop-all-pass-1440x900.png": "e2e-shots/desktop-all-pass-1440x900.png",
+    "desktop-print-preview-1440x900.png": "e2e-shots/desktop-print-preview-1440x900.png",
+    "print-summary.pdf": "e2e-shots/print-summary.pdf",
+    "desktop-preset-rag-1440x900.png": "e2e-shots/desktop-preset-rag-1440x900.png",
+    "desktop-checklist-s1-1440x900.png": "e2e-shots/desktop-checklist-s1-1440x900.png",
+    "desktop-preset-image-1440x900.png": "e2e-shots/desktop-preset-image-1440x900.png",
+    "mobile-390x844.png": "e2e-shots/mobile-390x844.png",
+    "mobile-preset-rag-390x844.png": "e2e-shots/mobile-preset-rag-390x844.png",
+    "mobile-checklist-s1-390x844.png": "e2e-shots/mobile-checklist-s1-390x844.png",
+    "mobile-checklist-item-390x844.png": "e2e-shots/mobile-checklist-item-390x844.png"
   },
   "sections": {
     "blank_flow": {
@@ -59,7 +59,7 @@
       "markdown_chars": 4569,
       "markdown_checked": 35,
       "markdown_empty": 13,
-      "json_file": "/workspace/work/ai-eight-states/test-artifacts/rag-export.json",
+      "json_file": "test-artifacts/rag-export.json",
       "json_items": 48,
       "print_pdf_bytes": 717328
     },
@@ -224,7 +224,7 @@
     {
       "name": "빈 흐름 네트워크 요청은 index.html 1건뿐",
       "pass": true,
-      "detail": "2 requests: ['file:///workspace/work/ai-eight-states/index.html']"
+      "detail": "2 requests: ['index.html']"
     },
     {
       "name": "RAG 프리셋 → 76점 · 출시 보류 · 35/12/1/0",
@@ -334,7 +334,7 @@
     {
       "name": "JSON exportedAt ISO 형식",
       "pass": true,
-      "detail": "2026-12-29T17:08:24.176Z"
+      "detail": "2026-12-30T09:45:18.509Z"
     },
     {
       "name": "이미지 프리셋 → 88점 · 41/6/1/0 · 차단 2개",
@@ -514,7 +514,7 @@
     {
       "name": "index.html 외부 의존성 없음 (단일 파일)",
       "pass": true,
-      "detail": "104,412 bytes"
+      "detail": "104,769 bytes"
     }
   ]
 }

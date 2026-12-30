@@ -143,7 +143,7 @@ def test_desktop_blank(browser, report):
                 presets: Array.from(document.querySelectorAll('.preset-card')).map(b => b.dataset.preset),
                 presetMetaRag: document.querySelector('[data-preset-meta="rag"]').textContent.trim(),
                 presetMetaImage: document.querySelector('[data-preset-meta="image"]').textContent.trim(),
-                extNodes: document.querySelectorAll('script[src], link[href], img[src^="http"], iframe, video, audio').length,
+                extNodes: document.querySelectorAll('script[src], link[href]:not([href^="data:"]), img[src^="http"], iframe, video, audio').length,
                 overflow: document.documentElement.scrollWidth - window.innerWidth,
                 docHeight: document.documentElement.scrollHeight
             };
