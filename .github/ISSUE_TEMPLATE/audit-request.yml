@@ -1,0 +1,88 @@
+name: 출시 전 점검 감사 문의
+description: AI 기능 「여덟 상태」 48항목 자가 점검 결과를 사람과 함께 리뷰하는 유료 감사(30분 리뷰)를 신청합니다.
+title: "[감사] 기능 이름 — 요금제"
+labels: ["audit-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 신청 전에 읽어 주세요
+
+        - 무료 체크리스트(이 저장소·`index.html`)는 그대로 쓰셔도 됩니다. 이 신청은 **자가 점검 결과를 사람이 함께 리뷰해 주는 유료 감사**입니다.
+        - **이 이슈는 공개 게시판입니다.** 실제 화면 캡처·고객 정보·내부 문서 내용은 여기에 올리지 마세요. 신청을 확인한 뒤 비공개로 보내실 경로를 회신으로 안내드립니다.
+        - 준비물: ① 결과 JSON(`JSON 저장`으로 내려받은 파일 — 화면에 공개해도 되는 경우에만) ② 기능 이름·팀 ③ 가장 걱정되는 상태 1~2개
+        - 회신: 영업일 2~3일 안에 이슈 댓글 또는 남겨 주신 이메일로 답드립니다.
+
+  - type: input
+    id: feature
+    attributes:
+      label: 기능 이름
+      placeholder: 예) 사내 규정 RAG 챗봇
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plan
+    attributes:
+      label: 요금제
+      description: 감사 비용은 48항목 리뷰 + 여덟 상태 화면 점검 + 30분 리뷰 기준입니다.
+      options:
+        - 자가 점검 결과 리뷰 (48항목 + 30분 리뷰) — ₩249,000
+        - 문의만 (견적·일정 먼저 확인)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: score_band
+    attributes:
+      label: 지금 출시 가능 점수
+      options:
+        - 0~39점
+        - 40~69점
+        - 70~84점
+        - 85~100점
+        - 아직 점검 전
+    validations:
+      required: true
+
+  - type: dropdown
+    id: worst_state
+    attributes:
+      label: 가장 걱정되는 상태
+      options:
+        - 01 첫 사용 · 빈 상태
+        - 02 로딩 · 스트리밍 대기
+        - 03 부분 성공 · 불확실
+        - 04 근거 없음 · 환각
+        - 05 거절 · 범위 밖
+        - 06 오류 · 복구
+        - 07 비용 · 한도 · 속도
+        - 08 사람 인계 · 취소 · 삭제
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: 연락받을 이메일
+      description: 비공개 자료 전달 경로 안내와 감사 결과 회신에만 씁니다.
+      placeholder: name@example.com
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 기능이 하는 일 한 줄 (선택)
+      description: 고객·내부 문서 내용 없이, 공개해도 되는 범위에서만 적어 주세요.
+      placeholder: 사내 규정 PDF를 찾아 출처와 함께 답하는 챗봇
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 확인
+      options:
+        - label: 이 이슈는 공개 게시판이며, 고객 정보·내부 문서·실제 화면 캡처는 올리지 않겠습니다.
+          required: true
+        - label: 이 감사는 자가 점검 결과를 바탕으로 한 참고 리뷰이며, 법률·보안 인증이 아님을 확인했습니다.
+          required: true
