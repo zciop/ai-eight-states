@@ -308,6 +308,55 @@ a{color:inherit;}
 .footer-fine{margin:20px 4px 0;font-size:11.8px;color:var(--ink-mute);line-height:1.6;}
 .site-footer .btn-cream:focus-visible,.site-footer .btn-ghost-on-dark:focus-visible{outline-color:#F6B79C;}
 
+
+/* ── 점검 이력 (v2) ───────────────────────────────────── */
+.history-box{margin-top:16px;padding:14px 16px 12px;border-radius:18px;background:var(--surface-warm);border:1px solid var(--fill);}
+.history-box[hidden]{display:none;}
+.history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.history-title{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink-mute);text-transform:uppercase;}
+.hist-save{font-size:12.5px;font-weight:800;color:var(--accent-deep);padding:5px 9px;border-radius:999px;background:var(--accent-wash);}
+.hist-save:hover{background:var(--accent-soft);}
+.history-delta{margin:6px 0 0;font-size:13.4px;font-weight:700;color:var(--ink-soft);line-height:1.55;}
+.history-delta b{font-weight:800;color:var(--ink);}
+.history-delta .up{color:#2F7A55;}
+.history-delta .down{color:var(--accent-deep);}
+.history-list{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:132px;overflow:auto;}
+.history-list li{display:flex;align-items:baseline;gap:8px;font-size:12.8px;color:var(--ink-soft);}
+.history-list .h-date{flex:0 0 auto;min-width:86px;color:var(--ink-mute);font-variant-numeric:tabular-nums;}
+.history-list .h-score{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
+.history-list .h-diff{font-size:12px;font-weight:800;}
+.history-list .h-diff.up{color:#2F7A55;}
+.history-list .h-diff.down{color:var(--accent-deep);}
+.history-list .h-diff.flat{color:var(--ink-mute);}
+.history-empty{margin:6px 0 0;font-size:12.8px;color:var(--ink-mute);line-height:1.55;}
+
+/* ── 다음 단계 · 교차 퍼널 (v2) ────────────────────────── */
+.next-steps{padding:10px 0 6px;}
+.next-head{max-width:46em;margin-bottom:18px;}
+.next-head h2{margin:0 0 8px;font-family:var(--font-serif);font-size:clamp(24px,2.6vw,32px);line-height:1.32;letter-spacing:-.03em;font-weight:700;}
+.next-head p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-soft);word-break:keep-all;}
+.funnel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.funnel-card{
+  display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:24px;background:var(--surface);
+  border:1px solid var(--fill);box-shadow:var(--shadow-soft);text-decoration:none;color:var(--ink);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.funnel-card:hover{transform:translateY(-2px);border-color:var(--accent-soft);box-shadow:var(--shadow-card);}
+.funnel-kicker{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent-deep);text-transform:uppercase;}
+.funnel-name{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.funnel-name .funnel-go{margin-left:auto;font-size:13px;font-weight:800;color:var(--accent-deep);white-space:nowrap;}
+.funnel-desc{margin:0;font-size:13.6px;line-height:1.65;color:var(--ink-soft);word-break:keep-all;}
+.funnel-audit{background:var(--ink);border-color:var(--ink);color:#F4ECDD;}
+.funnel-audit .funnel-kicker{color:#F0B79E;}
+.funnel-audit .funnel-desc{color:#C9D0DC;}
+.funnel-audit .funnel-go{color:#FFD9C4;}
+.funnel-audit:hover{border-color:var(--ink);}
+.funnel-audit:focus-visible,.funnel-card:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;}
+@media (max-width:760px){
+  .funnel-grid{grid-template-columns:1fr;}
+  .funnel-card{padding:18px 18px;}
+}
+
 /* ── 토스트 ───────────────────────────────────────────── */
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:120;
@@ -531,6 +580,7 @@ a{color:inherit;}
       </a>
       <nav class="top-actions" aria-label="도구">
         <button type="button" class="btn btn-quiet" data-action="copy-md">Markdown 복사</button>
+        <button type="button" class="btn btn-quiet" data-action="save-md">MD 저장</button>
         <button type="button" class="btn btn-quiet" data-action="save-json">JSON 저장</button>
         <button type="button" class="btn btn-quiet" data-action="load-json">JSON 불러오기</button>
         <button type="button" class="btn btn-quiet" data-action="open-print">인쇄용 요약</button>
@@ -585,6 +635,15 @@ a{color:inherit;}
             <span class="stat" data-stat="unchecked"><b>48</b><span>미확인</span></span>
           </div>
 
+          <div class="history-box" id="historyBox" hidden>
+            <div class="history-head">
+              <span class="history-title">점검 이력</span>
+              <button type="button" class="hist-save" data-action="save-history">이번 점검 기록</button>
+            </div>
+            <p class="history-delta" id="historyDelta"></p>
+            <ol class="history-list" id="historyList"></ol>
+          </div>
+
           <div class="blocker-box" id="blockerBox">
             <p class="blocker-head"><span class="blocker-dot" aria-hidden="true"></span><span id="blockerHead">남은 출시 차단 <span id="blockerCount">20</span>개</span></p>
             <ul class="blocker-list" id="blockerList"></ul>
@@ -595,6 +654,7 @@ a{color:inherit;}
           <div class="score-actions">
             <button type="button" class="btn btn-primary" data-action="copy-md">Markdown 체크리스트 복사</button>
             <div class="mini-actions">
+              <button type="button" class="btn btn-text" data-action="save-md">MD 리포트 저장</button>
               <button type="button" class="btn btn-text" data-action="save-json">JSON 저장</button>
               <button type="button" class="btn btn-text" data-action="load-json">불러오기</button>
               <button type="button" class="btn btn-text" data-action="open-print">인쇄용 요약</button>
@@ -670,6 +730,36 @@ a{color:inherit;}
         <div class="states" id="checklist"></div>
       </div>
     </main>
+
+    <section class="next-steps" aria-labelledby="nextTitle">
+      <div class="next-head">
+        <p class="eyebrow">다음 단계</p>
+        <h2 id="nextTitle">출시 전 점검을 마쳤다면, 이어서 볼 세 가지</h2>
+        <p>여덟 상태는 AI 기능의 ‘출시 전 점검’만 맡아요. 한국어 화면의 조판·접근성, 문구 품질, 스팀 스토어 페이지까지 같은 기준으로 점검하고 싶다면 아래 도구를 이어서 써 보세요. 모두 무료이고 브라우저 밖으로 아무것도 보내지 않아요.</p>
+      </div>
+      <div class="funnel-grid">
+        <a class="funnel-card" href="https://zciop.github.io/jopan-i/" target="_blank" rel="noopener">
+          <p class="funnel-kicker">Chrome 확장 · 무료</p>
+          <p class="funnel-name">조판이 (jopan-i) <span class="funnel-go">열기 →</span></p>
+          <p class="funnel-desc">한국어 화면을 실제로 렌더해 단어 중간 줄바꿈·외톨이 글자·390px 가로 넘침·대비를 잡아 주는 사이드패널. AI 기능 화면의 한국어 조판까지 마무리할 때.</p>
+        </a>
+        <a class="funnel-card" href="https://github.com/zciop/hangul-ui-lint" target="_blank" rel="noopener">
+          <p class="funnel-kicker">CLI · GitHub Action · MIT</p>
+          <p class="funnel-name">한글 UI 린트 (hangul-ui-lint) <span class="funnel-go">보기 →</span></p>
+          <p class="funnel-desc">한국어 UI를 위한 정적 린터 16룰 — 12px 미만 글자, 자간, 조사 불일치, KWCAG 대비, 터치 타깃 44px, AI 번역투까지 PR마다 자동으로 검사해요.</p>
+        </a>
+        <a class="funnel-card" href="https://github.com/zciop/steam-page-lint" target="_blank" rel="noopener">
+          <p class="funnel-kicker">CLI · GitHub Action · MIT</p>
+          <p class="funnel-name">스팀 페이지 린트 (steam-page-lint) <span class="funnel-go">보기 →</span></p>
+          <p class="funnel-desc">스팀 스토어 페이지를 출시 전에 28개 규칙으로 프리플라이트 — 짧은 설명 번역 폴백, 스크린샷·캡슐 규격, 시스템 요구사항, 출시일까지 한 번에.</p>
+        </a>
+        <a class="funnel-card funnel-audit" href="https://github.com/zciop/ai-eight-states/issues/new?template=audit-request.yml" target="_blank" rel="noopener">
+          <p class="funnel-kicker">유료 · 사람이 함께 보는 감사</p>
+          <p class="funnel-name">출시 전 점검 감사 문의 <span class="funnel-go">이슈로 신청 →</span></p>
+          <p class="funnel-desc">이 체크리스트 JSON을 그대로 가져가 48항목 판정을 리뷰하고, 여덟 상태의 실제 화면까지 30분 리뷰로 정리해 드리는 감사입니다. 공개 이슈에 답을 올리지 말고, 템플릿만 채워 신청해 주세요.</p>
+        </a>
+      </div>
+    </section>
 
 <!-- GH:START v1 (zciop growth-hooks · 2026-12-31) -->
 <style id="gh-hub-style">
@@ -846,6 +936,7 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
 })();
 </script>
 <!-- GH:END -->
+
     <footer class="site-footer">
       <div class="footer-card">
         <div class="footer-copy">
@@ -856,6 +947,7 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
         <div class="footer-actions">
           <button type="button" class="btn btn-cream" data-action="copy-md">Markdown 체크리스트 복사</button>
           <div class="footer-mini">
+            <button type="button" class="btn btn-ghost-on-dark" data-action="save-md">MD 리포트 저장</button>
             <button type="button" class="btn btn-ghost-on-dark" data-action="save-json">JSON 저장</button>
             <button type="button" class="btn btn-ghost-on-dark" data-action="load-json">JSON 불러오기</button>
             <button type="button" class="btn btn-ghost-on-dark" data-action="open-print">인쇄용 요약</button>
@@ -1154,7 +1246,10 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
   var VERDICT_LABEL = { pass: '통과', fail: '실패', na: '해당 없음' };
   var VERDICTS = ['pass', 'fail', 'na'];
   var STORAGE_KEY = 'ai-eight-states:v0.1.0';
+  var HISTORY_KEY = 'ai-eight-states:history:v1';
+  var HISTORY_MAX = 30;
   var APP_VERSION = '0.1.0';
+  var history = [];
   var ITEM_INDEX = {};
   STATES.forEach(function (st) { st.items.forEach(function (it) { ITEM_INDEX[it.id] = { item: it, state: st }; }); });
 
@@ -1259,6 +1354,92 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
   }
 
   /* ────────────────────────────────────────────────────────────
+     2-b. 점검 이력 (v2) — 이 브라우저에만, 날짜별 점수 스냅숏
+     ──────────────────────────────────────────────────────────── */
+  function loadHistory() {
+    try {
+      var raw = window.localStorage.getItem(HISTORY_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) arr = [];
+      history = arr.filter(function (h) { return h && typeof h.score === 'number' && typeof h.date === 'string'; }).slice(-HISTORY_MAX);
+    } catch (e) { history = []; }
+  }
+  function saveHistory() {
+    try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-HISTORY_MAX))); } catch (e) { /* 무시 */ }
+  }
+  function historySnapshot(res) {
+    var now = new Date();
+    return {
+      at: now.toISOString(),
+      date: todayLabel(),
+      time: pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
+      score: res.score,
+      pass: res.counts.pass, fail: res.counts.fail, na: res.counts.na, unchecked: res.counts.unchecked,
+      blockers: res.remainingBlockers.length,
+      feature: state.project.feature.trim().slice(0, 40)
+    };
+  }
+  // 하루에 한 칸: 같은 날이면 그날 칸을 지금 상태로 갱신, 새 날이면 칸을 추가
+  function recordTodayHistory(res) {
+    if (res.checked === 0) return;
+    var snap = historySnapshot(res);
+    var last = history[history.length - 1];
+    if (last && last.date === snap.date) history[history.length - 1] = snap;
+    else history.push(snap);
+    if (history.length > HISTORY_MAX) history = history.slice(-HISTORY_MAX);
+    saveHistory();
+    renderHistory();
+  }
+  function recordHistoryNow() {
+    var res = computeScore(state);
+    if (res.checked === 0) { showToast('판정한 항목이 없어요. 하나 이상 판정하면 기록할 수 있어요.'); return; }
+    var snap = historySnapshot(res);
+    history.push(snap);
+    if (history.length > HISTORY_MAX) history = history.slice(-HISTORY_MAX);
+    saveHistory();
+    renderHistory();
+    showToast('이번 점검을 기록했어요 — ' + snap.score + '점.');
+  }
+  function fmtShortDate(iso) {
+    var p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    return Number(p[1]) + '월 ' + Number(p[2]) + '일';
+  }
+  function deltaHtml(diff) {
+    if (diff > 0) return '<span class="up">▲' + diff + '점</span>';
+    if (diff < 0) return '<span class="down">▼' + Math.abs(diff) + '점</span>';
+    return '<span>변화 없음</span>';
+  }
+  function renderHistory() {
+    var box = document.getElementById('historyBox');
+    if (!box) return;
+    if (!history.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var cur = history[history.length - 1];
+    var prev = history.length > 1 ? history[history.length - 2] : null;
+    var delta = document.getElementById('historyDelta');
+    if (prev) {
+      var diff = cur.score - prev.score;
+      delta.innerHTML = '직전 점검(' + fmtShortDate(prev.date) + ') <b>' + prev.score + '점</b> → 지금 <b>' + cur.score + '점</b> · ' + deltaHtml(diff);
+    } else {
+      delta.innerHTML = '첫 점검 기록 · <b>' + cur.score + '점</b> · 출시 차단 ' + cur.blockers + '개 남음';
+    }
+    var list = document.getElementById('historyList');
+    var html = '';
+    for (var i = history.length - 1; i >= 0 && i >= history.length - 6; i--) {
+      var h = history[i];
+      var d = i > 0 ? h.score - history[i - 1].score : null;
+      var cls = d === null ? '' : (d > 0 ? ' up' : d < 0 ? ' down' : ' flat');
+      var arrow = d === null ? '첫 기록' : (d > 0 ? '▲' + d : d < 0 ? '▼' + Math.abs(d) : '–');
+      html += '<li><span class="h-date">' + fmtShortDate(h.date) + ' ' + (h.time || '') + '</span>' +
+        '<span class="h-score">' + h.score + '점</span>' +
+        '<span class="h-diff' + cls + '">' + arrow + '</span>' +
+        '<span>' + (h.blockers ? '차단 ' + h.blockers + '개' : '차단 없음') + '</span></li>';
+    }
+    list.innerHTML = html;
+  }
+
+  /* ────────────────────────────────────────────────────────────
      3. DOM 만들기
      ──────────────────────────────────────────────────────────── */
   function itemCardHtml(it) {
@@ -1339,6 +1520,7 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
     renderToc(res);
     renderStateSummaries(res);
     saveLocal();
+    recordTodayHistory(res);
     return res;
   }
 
@@ -1466,6 +1648,11 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
     lines.push('- 판정: ' + res.status.label + ' — ' + res.status.line);
     lines.push('- 집계: 통과 ' + res.counts.pass + ' · 실패 ' + res.counts.fail + ' · 해당 없음 ' + res.counts.na + ' · 미확인 ' + res.counts.unchecked +
       ' (출시 차단 ' + res.blockerTotal + '개 중 남음 ' + res.remainingBlockers.length + '개)');
+    if (history.length >= 2) {
+      var hCur = history[history.length - 1], hPrev = history[history.length - 2], hDiff = hCur.score - hPrev.score;
+      lines.push('- 직전 점검 대비: ' + (hDiff > 0 ? '+' + hDiff + '점' : hDiff === 0 ? '변화 없음' : String(hDiff) + '점') + ' (' +
+        hPrev.date + ' ' + hPrev.score + '점 → ' + hCur.date + ' ' + hCur.score + '점)');
+    }
     if (res.naBlockers.length > 0) lines.push('- 참고: 해당 없음으로 표시한 출시 차단 항목 ' + res.naBlockers.length + '개는 제외함');
     lines.push('');
     STATES.forEach(function (st, idx) {
@@ -1575,6 +1762,22 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
     document.body.removeChild(a);
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
     showToast('JSON 파일로 저장했어요.');
+  }
+
+  function exportMarkdown() {
+    var md = toMarkdown();
+    var featureSlug = state.project.feature.trim().replace(/\s+/g, '-').replace(/[^0-9A-Za-z가-힣_-]/g, '').slice(0, 40);
+    var filename = '여덟-상태-체크-' + (featureSlug || 'checklist') + '-' + dateStamp() + '.md';
+    var blob = new Blob([md + '\n'], { type: 'text/markdown;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+    showToast('Markdown 리포트를 내려받았어요.');
   }
 
   function importJsonText(text) {
@@ -1836,6 +2039,8 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
       if (!actionEl) return;
       var action = actionEl.dataset.action;
       if (action === 'copy-md') copyMarkdown();
+      else if (action === 'save-md') exportMarkdown();
+      else if (action === 'save-history') recordHistoryNow();
       else if (action === 'save-json') exportJson();
       else if (action === 'load-json') { var fi = document.getElementById('fileInput'); fi.value = ''; fi.click(); }
       else if (action === 'open-print') openPrint();
@@ -1874,7 +2079,9 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
     buildChecklist();
     bindEvents();
     restoreLocal();
+    loadHistory();
     syncAll();
+    renderHistory();
     renderPresetMeta();
     initSpy();
     renderPrintView();
@@ -1886,7 +2093,9 @@ transition:border-color .15s ease,background .15s ease,transform .12s ease;-webk
     toMarkdown: toMarkdown,
     computeScore: function () { return computeScore(state); },
     getState: function () { return JSON.parse(serializeState()); },
-    loadPreset: loadPreset
+    loadPreset: loadPreset,
+    getHistory: function () { return JSON.parse(JSON.stringify(history)); },
+    recordHistoryNow: recordHistoryNow
   };
 
   init();
